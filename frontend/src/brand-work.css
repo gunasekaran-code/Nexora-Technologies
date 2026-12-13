@@ -1,0 +1,157 @@
+/* ------------------------------------------------------------------ */
+/*  Work -- isometric project board (BrandScene.jsx, variant "work")   */
+/* ------------------------------------------------------------------ */
+/* Four glass platforms on a tilted floor, joined by glowing circuit
+   traces: cloud servers, a chart, a phone and a screen with a pointer,
+   round a small cloud hub, with a compass, gears, a dot grid and a
+   sparkle beside them. All drawn in CSS and sized in cqw of the scene's
+   width (4:3). Shared keyframes (bs-bob, bs-pop) live in brand-scenes.css
+   and brand-showcase.css.
+
+   The floor (.bs-iso) is a flat square tipped back and turned, so every
+   position inside it is in the floor's own coordinates. Screens stand up
+   out of it with rotateX(-90deg) about their bottom edge. */
+.bs--work { aspect-ratio: 4 / 3; perspective: 2200px; perspective-origin: 50% 30%; }
+
+.bs-iso {
+  position: absolute; left: 18cqw; top: 4cqw; width: 64cqw; height: 64cqw;
+  transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-36deg);
+  animation: bs-iso-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes bs-iso-in {
+  from { transform: rotateX(56deg) rotateZ(-70deg) scale(0.01); }
+  to   { transform: rotateX(56deg) rotateZ(-36deg); }
+}
+.bs-iso-sway { position: absolute; inset: 0; transform-style: preserve-3d; animation: bs-iso-sway 12s ease-in-out 1.6s infinite alternate; }
+@keyframes bs-iso-sway { from { transform: rotateZ(-4deg); } to { transform: rotateZ(4deg); } }
+
+/* Circuit traces on the floor, with light pulsing along them. */
+.bs-trace {
+  position: absolute; border-radius: 1cqw; transform: translateZ(0.2cqw);
+  background: linear-gradient(90deg, rgba(217, 45, 32, 0.2), #ff6b5a 50%, rgba(217, 45, 32, 0.2)) 0 0 / 200% 100%;
+  box-shadow: 0 0 1.6cqw rgba(255, 107, 90, 0.7);
+  animation: bs-trace 2.4s linear infinite;
+}
+.bs-trace--h { left: 8cqw; top: 31.5cqw; width: 48cqw; height: 0.7cqw; }
+.bs-trace--v { left: 31.5cqw; top: 8cqw; width: 0.7cqw; height: 48cqw; background-size: 100% 200%; background-image: linear-gradient(180deg, rgba(217, 45, 32, 0.2), #ff6b5a 50%, rgba(217, 45, 32, 0.2)); animation-name: bs-trace-v; }
+@keyframes bs-trace { to { background-position: -200% 0; } }
+@keyframes bs-trace-v { to { background-position: 0 -200%; } }
+
+/* A platform: rises in, then floats. The top face sits on three edge
+   layers stepping down through depth, which give it its thickness. */
+.bs-slab { position: absolute; transform-style: preserve-3d; animation: bs-slab-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d); }
+@keyframes bs-slab-in { from { transform: translateZ(-24cqw) scale(0.01); } to { transform: none; } }
+.bs-slab-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(2.4cqw); animation: bs-slab-float 5s ease-in-out infinite; animation-delay: var(--f); }
+@keyframes bs-slab-float { 50% { transform: translateZ(3.6cqw); } }
+.bs-slab-shadow { position: absolute; inset: 6%; border-radius: 2cqw; transform: translateZ(0.1cqw); background: rgba(23, 23, 26, 0.18); filter: blur(1.6cqw); }
+.bs-slab-edge { position: absolute; inset: 0; border-radius: 1.8cqw; transform: translateZ(calc(var(--k) * -0.7cqw)); background: #d4d7df; }
+.bs-slab-edge:nth-child(1) { --k: 1; background: #e3e5eb; }
+.bs-slab-edge:nth-child(2) { --k: 2; background: #d0d3db; }
+.bs-slab-edge:nth-child(3) { --k: 3; background: #bdc1cb; }
+.bs-slab--red .bs-slab-edge:nth-child(1) { background: #ff7a6a; }
+.bs-slab--red .bs-slab-edge:nth-child(2) { background: #e5372a; }
+.bs-slab--red .bs-slab-edge:nth-child(3) { background: #b3241a; }
+.bs-slab-top {
+  position: absolute; inset: 0; border-radius: 1.8cqw; transform-style: preserve-3d;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(233, 236, 243, 0.85));
+  border: 1px solid #ffffff;
+  box-shadow: inset 0 0 2.4cqw rgba(255, 255, 255, 0.9);
+}
+
+/* Screens that stand up out of a platform, folding up on the way in. */
+.bs-stand {
+  position: absolute; transform-origin: 50% 100%; transform: rotateX(-90deg);
+  border-radius: 1.2cqw; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(245, 246, 250, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 2cqw rgba(160, 170, 190, 0.35);
+  animation: bs-stand-up 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: var(--d);
+}
+@keyframes bs-stand-up { from { transform: rotateX(0deg); opacity: 0; } 30% { opacity: 1; } to { transform: rotateX(-90deg); opacity: 1; } }
+
+/* Platform 1: cloud servers. */
+.bs-cloudpanel { left: 3cqw; top: -14cqw; width: 18cqw; height: 16cqw; display: flex; align-items: center; justify-content: center; color: #d92d20; }
+.bs-cloudpanel svg { width: 9cqw; height: 9cqw; stroke-width: 1.8; filter: drop-shadow(0 0 1cqw rgba(217, 45, 32, 0.35)); }
+.bs-rack {
+  left: var(--x); top: calc(var(--y) - var(--h)); width: 4cqw; height: var(--h);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 1.2cqw, rgba(217, 45, 32, 0.55) 1.2cqw 1.6cqw),
+    linear-gradient(180deg, #ffffff, #e6e8ee);
+}
+
+/* Platform 2: chart. */
+.bs-chartpanel { left: 2cqw; top: -15cqw; width: 20cqw; height: 17cqw; padding: 1.6cqw; }
+.bs-chartpanel svg { position: absolute; inset: 1.6cqw; width: calc(100% - 3.2cqw); height: calc(100% - 3.2cqw); }
+.bs-chart-area { fill: rgba(217, 45, 32, 0.18); }
+.bs-chart-line { fill: none; stroke: #d92d20; stroke-width: 1.6; stroke-linejoin: round; }
+.bs-chart-bar { fill: #ff8a78; }
+.bs-chart-bar:nth-of-type(even) { fill: #d6d6da; }
+
+/* Platform 3: a phone lying on its platform. */
+.bs-flatphone {
+  position: absolute; left: 6cqw; top: 3cqw; width: 11cqw; height: 18cqw; border-radius: 1.8cqw;
+  transform: translateZ(0.8cqw) rotateZ(12deg);
+  border: 0.6cqw solid #17171a; background: #ffffff; padding: 1.6cqw 1cqw 1cqw;
+  box-shadow: 0 0 2cqw rgba(23, 23, 26, 0.25);
+}
+.bs-flatphone i { display: block; border-radius: 0.6cqw; }
+.bs-flatphone i:nth-child(1) { height: 6cqw; background: linear-gradient(135deg, #ff8a78, #d92d20); }
+.bs-flatphone i:nth-child(2), .bs-flatphone i:nth-child(3) { height: 1.4cqw; margin-top: 1cqw; background: rgba(23, 23, 26, 0.14); }
+.bs-flatphone i:nth-child(3) { width: 70%; }
+.bs-flatphone i:nth-child(4) { height: 2.4cqw; margin-top: 1.4cqw; border-radius: 1.2cqw; background: #d92d20; }
+
+/* Platform 4: a screen with a pie chart, and the pointer clicking it. */
+.bs-screenpanel { left: 2cqw; top: -14cqw; width: 20cqw; height: 16cqw; padding: 1.8cqw; }
+.bs-screenpanel b {
+  display: block; width: 7cqw; height: 7cqw; border-radius: 50%;
+  background: conic-gradient(#d92d20 0 40%, #ff8a78 40% 65%, #d6d6da 65%);
+}
+.bs-screenpanel i { display: block; height: 1.2cqw; margin-top: 1.2cqw; border-radius: 0.6cqw; background: rgba(23, 23, 26, 0.14); }
+.bs-screenpanel i:last-child { width: 55%; background: rgba(217, 45, 32, 0.5); }
+.bs-pointer {
+  position: absolute; left: 9cqw; top: 8cqw; width: 6cqw; height: 6cqw; color: #17171a;
+  transform-origin: 50% 100%; transform: translateZ(6cqw) rotateX(-90deg);
+  animation: bs-point 3s ease-in-out 2.2s infinite;
+}
+.bs-pointer svg { width: 100%; height: 100%; fill: #ffffff; stroke-width: 1.6; filter: drop-shadow(0 0.4cqw 0.6cqw rgba(0, 0, 0, 0.3)); }
+@keyframes bs-point {
+  0%, 100% { transform: translateZ(6cqw) rotateX(-90deg); }
+  45%      { transform: translateZ(3cqw) rotateX(-90deg) scale(0.85); }
+}
+
+/* The hub in the middle. */
+.bs-hub {
+  position: absolute; inset: 1.4cqw; border-radius: 50%; transform: translateZ(0.3cqw);
+  border: 0.5cqw solid rgba(217, 45, 32, 0.55);
+  box-shadow: 0 0 2cqw rgba(217, 45, 32, 0.45), inset 0 0 1.6cqw rgba(217, 45, 32, 0.25);
+  animation: bs-hub 2.4s ease-in-out infinite;
+}
+@keyframes bs-hub { 50% { box-shadow: 0 0 3.6cqw rgba(217, 45, 32, 0.7), inset 0 0 2.4cqw rgba(217, 45, 32, 0.4); } }
+.bs-hubicon { left: 2.5cqw; top: -1cqw; width: 7cqw; height: 7cqw; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; color: #d92d20; }
+.bs-hubicon svg { width: 6cqw; height: 6cqw; stroke-width: 2.2; }
+
+/* Props round the board, drawn flat. */
+.bs-prop { position: absolute; }
+.bs-compass {
+  left: 2cqw; top: 38cqw; width: 11cqw; height: 11cqw; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #d92d20;
+  background: linear-gradient(145deg, #ffffff, #eceef3);
+  box-shadow: 0 1.4cqw 2.4cqw -1cqw rgba(23, 23, 26, 0.35), inset 0 -0.5cqw 0 rgba(23, 23, 26, 0.06);
+  transform: scaleY(0.62);
+  animation: bs-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both;
+}
+.bs-compass svg { width: 6.4cqw; height: 6.4cqw; stroke-width: 1.8; }
+.bs-gear { color: #9a9aa3; animation: bs-spin-z 8s linear infinite; }
+.bs-gear svg { width: 100%; height: 100%; stroke-width: 1.6; }
+.bs-gear--a { left: 36cqw; top: 61cqw; width: 6cqw; height: 6cqw; }
+.bs-gear--b { left: 41.4cqw; top: 59.4cqw; width: 4.4cqw; height: 4.4cqw; animation-direction: reverse; }
+.bs-dots {
+  right: 3cqw; top: 26cqw; display: grid; grid-template-columns: repeat(6, 1.2cqw); gap: 0.9cqw;
+  transform: skewY(-18deg);
+}
+.bs-dots i { width: 1.2cqw; height: 1.2cqw; border-radius: 50%; background: #c9ccd6; animation: bs-twinkle 2.6s ease-in-out infinite; animation-delay: var(--d); }
+.bs-dots i.bs-dot-red { background: #ff6b5a; box-shadow: 0 0 0.8cqw rgba(255, 107, 90, 0.8); }
+@keyframes bs-twinkle { 50% { opacity: 0.25; } }
+.bs-sparkle { right: 5cqw; bottom: 3cqw; width: 5cqw; height: 5cqw; color: #c9ccd6; animation: bs-sparkle 3s ease-in-out infinite; }
+.bs-sparkle svg { width: 100%; height: 100%; fill: currentColor; stroke-width: 1; }
+@keyframes bs-sparkle { 50% { transform: scale(0.7) rotate(20deg); opacity: 0.5; } }

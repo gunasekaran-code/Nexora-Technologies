@@ -1,0 +1,94 @@
+/* ------------------------------------------------------------------ */
+/*  Page-hero brand scenes (BrandScene.jsx)                            */
+/* ------------------------------------------------------------------ */
+
+/* Every size is in container units (cqw), so a scene works at any width.
+
+   No entrance fades opacity on anything that holds 3D children: an element
+   with an opacity animation is flattened by the browser, which drops the
+   logo's depth and lays standing pieces edge-on. Entrances come in by
+   motion alone -- from far away, or from small.
+   Animated nodes carry .ch-anim, which the reduced-motion rule in
+   BrandStyles switches off -- so every transform that places something
+   lives on its class, and the keyframes only add motion on top. */
+
+.bs {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  perspective: 1100px;
+  perspective-origin: 50% 44%;
+  --bs-x: 0deg;
+  --bs-y: 0deg;
+}
+.bs-3d { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* The camera leans toward the pointer. */
+.bs-cam {
+  transform: rotateX(var(--bs-y)) rotateY(var(--bs-x));
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A zero-size point at the scene's centre that everything hangs from. */
+.bs-anchor {
+  position: absolute; left: 50%; top: 46%; width: 0; height: 0;
+  transform-style: preserve-3d;
+}
+/* Anything hung from the anchor that holds its own 3D children. */
+.bs-pt, .bs-hero, .bs-move { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.bs-glow {
+  position: absolute; left: 50%; top: 46%; width: 76cqw; height: 76cqw;
+  border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(217, 45, 32, 0.18), rgba(217, 45, 32, 0.05) 45%, transparent 70%);
+  filter: blur(6px);
+}
+
+/* ---- The logo: layers stacked through depth ------------------------ */
+.bs-logo {
+  position: absolute; left: -36cqw; top: -20.25cqw; width: 72cqw; height: 40.5cqw;
+  transform-style: preserve-3d;
+}
+.bs-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  transform: translateZ(calc(var(--i) * -0.34cqw));
+  pointer-events: none;
+}
+/* A strip of light that only lands on the logo's own shape. */
+.bs-sheen {
+  position: absolute; inset: 0; transform: translateZ(0.3cqw);
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.85) 48%, transparent 58%) no-repeat;
+  background-size: 250% 100%; background-position: 120% 0;
+  -webkit-mask-image: var(--bs-logo); -webkit-mask-size: 100% 100%;
+  mask-image: var(--bs-logo); mask-size: 100% 100%;
+  animation: bs-sheen 6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes bs-sheen { 0%, 45% { background-position: 120% 0; } 85%, 100% { background-position: -30% 0; } }
+
+.bs-chip {
+  position: absolute; left: 0; top: 18cqw; white-space: nowrap;
+  transform: translate(-50%, 0) translateZ(8cqw);
+  padding: 1.4cqw 3cqw; border-radius: 999px;
+  background: #17171a; color: #fafafa;
+  font: 700 2.6cqw/1 "Space Grotesk", sans-serif; letter-spacing: 0.02em;
+  box-shadow: 0 0.8cqw 0 #000, 0 2.4cqw 4cqw -1.6cqw rgba(23, 23, 26, 0.6);
+}
+
+/* ================================================================== */
+/*  Home -- the logo alone                                             */
+/* ================================================================== */
+/* No backdrop: the logo flies in out of the distance and swings slowly. */
+.bs--warp .bs-hero { animation: bs-warp-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes bs-warp-in {
+  from { transform: translateZ(-160cqw) rotateZ(-25deg) scale(0.2); }
+  to   { transform: none; }
+}
+.bs--warp .bs-move { transform: rotateY(-14deg) rotateX(5deg); animation: bs-warp-idle 9s ease-in-out 1.8s infinite alternate; }
+@keyframes bs-warp-idle {
+  from { transform: rotateY(-22deg) rotateX(7deg) translateZ(0); }
+  to   { transform: rotateY(22deg) rotateX(-4deg) translateZ(4cqw); }
+}
+
+/* ---- Shared motion -------------------------------------------------- */
+@keyframes bs-bob { 50% { transform: translateY(-2cqw); } }
+@keyframes bs-tilt { from { transform: rotateX(8deg) rotateY(-10deg); } to { transform: rotateX(-6deg) rotateY(10deg); } }
+@keyframes bs-swing { from { transform: rotateY(-16deg) rotateX(4deg); } to { transform: rotateY(16deg) rotateX(-3deg); } }
+@keyframes bs-rise-in { from { transform: translateY(24cqw); opacity: 0; } to { transform: none; opacity: 1; } }

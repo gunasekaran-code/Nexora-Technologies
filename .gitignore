@@ -1,0 +1,19 @@
+# Secrets. frontend/.env holds the Web3Forms key — commit
+# frontend/.env.example instead, which carries the key with no value.
+.env
+.env.local
+.env.*.local
+frontend/.env
+
+# Dependencies and build output
+node_modules/
+frontend/node_modules/
+dist/
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store

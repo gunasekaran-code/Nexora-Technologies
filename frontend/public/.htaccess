@@ -1,0 +1,75 @@
+# Apache config for the BUILT site.
+#
+# Vite copies everything in public/ into dist/, so this file becomes dist/.htaccess
+# and acts as the root config in production. The project root has its own
+# .htaccess for serving the source directly during development; the two overlap
+# on purpose, because in production only this one ships.
+#
+# Deploying into a subfolder (e.g. htdocs/Nexora Technologies/) means changing RewriteBase
+# and the final RewriteRule target to match that folder.
+
+Options -Indexes
+
+# --- Secrets and server-side code -----------------------------------------
+#
+# These rules matter whenever .env, backend/ or database/ are deployed next to
+# the built site, which is what the API needs. Without them Apache would hand
+# out the database and SMTP passwords in .env as plain text.
+
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|md|ini|bak|old|orig|swp|dist|sh)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Routing ---------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Server-side directories are never a valid URL. Refused before the SPA
+  # fallback below, which would otherwise answer them with index.html.
+  RewriteRule ^(backend|database|storage|node_modules|src)(/|$) - [F,L]
+
+  RewriteRule ^index\.html$ - [L]
+
+  # /api and /admin are real PHP, not client-side routes. Skipping the
+  # fallback here means a mistyped API path returns a 404 from PHP rather
+  # than a 200 with the HTML page in it, which would be far harder to debug.
+  RewriteRule ^(api|admin)(/|$) - [L]
+
+  # Everything else that is not a real file or directory is a React route.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # The hashed asset filenames Vite emits are safe to cache for a long time;
+  # index.html must not be, or a deploy would not reach returning visitors.
+  <FilesMatch "\.(js|css|woff2?|png|jpe?g|svg|ico|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

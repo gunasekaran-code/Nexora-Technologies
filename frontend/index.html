@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nexora Technologies — Digital Solutions, Chennai</title>
+    <meta
+      name="description"
+      content="Nexora Technologies designs and builds websites, mobile apps and web applications for businesses in Chennai and across India."
+    />
+
+    <!-- Icons. Vite fingerprints these paths at build time, so they keep
+         working from dist/assets/ even though images/ itself is not copied. -->
+    <link rel="icon" type="image/png" href="./images/nexora-logo-mark.png" />
+    <link rel="apple-touch-icon" href="./images/nexora-logo-stacked.png" />
+
+    <!-- Tints the mobile browser bar to the page colour. -->
+    <meta name="theme-color" content="#FAFAFA" />
+
+    <!-- Link previews. WhatsApp, Facebook and LinkedIn read the raw HTML and
+         never run JavaScript, so the tags seo.jsx sets per page are invisible
+         to them -- these are what a shared link shows. seo.jsx still updates
+         them in the browser as the visitor moves between pages. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexora Technologies" />
+    <meta property="og:title" content="Nexora Technologies — Digital Solutions, Chennai" />
+    <meta
+      property="og:description"
+      content="Nexora Technologies designs and builds websites, mobile apps and web applications for businesses in Chennai and across India."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nexora Technologies — Digital Solutions, Chennai" />
+    <meta
+      name="twitter:description"
+      content="Nexora Technologies designs and builds websites, mobile apps and web applications for businesses in Chennai and across India."
+    />
+
+    <!-- Fonts requested here rather than after React boots, so the headings do
+         not flash in a fallback face first. The id matches useBrandFonts() in
+         NexoraTechnologiesLanding.jsx, which then sees the link and skips adding its own. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="nexora-technologies-fonts"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+
+  </head>
+  <body>
+    <noscript>
+      <div style="max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem; font-family: sans-serif; color: #17171a; line-height: 1.6">
+        <h1 style="font-size: 1.5rem">Nexora Technologies — Digital Solutions</h1>
+        <p>This site needs JavaScript turned on. You can still reach us directly:</p>
+        <p>
+          Email: <a href="mailto:nexoratechnologie.contact@gmail.com" style="color: #c4281c">nexoratechnologie.contact@gmail.com</a><br />
+          Phone / WhatsApp: <a href="tel:+919962089705" style="color: #c4281c">+91 99620 89705</a><br />
+          No 26, Velachery Main Road, Pallikaranai, Chennai 600100
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

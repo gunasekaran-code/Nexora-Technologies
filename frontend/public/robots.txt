@@ -1,0 +1,16 @@
+# Nexora Technologies — https://Nexora Technologies.example is NOT the real host; see below.
+#
+# Everything is crawlable: this is a marketing site with no private areas in
+# the client build. /api and /admin are server-side and are not linked from
+# any page, so they are excluded rather than advertised.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# TODO once the domain is live: uncomment and set the real host, then run
+#   node scripts/sitemap.mjs https://your-domain
+# from frontend/ to generate public/sitemap.xml.
+#
+# Sitemap: https://your-domain/sitemap.xml

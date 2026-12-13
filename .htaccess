@@ -1,0 +1,45 @@
+# Apache config for serving the project folder directly during development
+# (http://localhost/Nexora Technologies/).
+#
+# The site itself is a static build: in development Vite serves it on :5173,
+# and in production you deploy the contents of dist/, which carries its own
+# .htaccess from frontend/public/. So this file exists for one reason only —
+# to stop Apache handing out the uncompiled source in frontend/.
+
+Options -Indexes
+
+# Dotfiles, including frontend/.env.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Never serve logs, markdown notes or editor leftovers.
+<FilesMatch "\.(log|md|ini|bak|old|orig|swp)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # frontend/ holds the JSX, the config and node_modules. None of it is ever a
+  # valid URL — serving it would be a source leak.
+  RewriteRule ^(frontend|node_modules)(/|$) - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,0 +1,120 @@
+/* ------------------------------------------------------------------ */
+/*  Careers -- career climb (BrandScene.jsx, variant "career")         */
+/* ------------------------------------------------------------------ */
+/* A curving climb of white steps -- Learn, Work on Real Projects, Grow
+   with Mentors, Make Real Impact -- over a glowing red trail, up to the
+   3D logo on a round podium. A student climbs them; what working here
+   offers floats on cards to both sides; a desk with a laptop, books, a pen
+   pot and plants sits in the foreground. Sized in cqw of the scene's
+   width (4:3). The podium reuses .bs-disc from brand-showcase.css.
+
+   The camera looks down from above the scene, so each step shows its top
+   as well as its front. Pieces are layered in document order, back to
+   front. Nothing that holds 3D children fades. */
+.bs--career { aspect-ratio: 4 / 3; perspective: 900px; perspective-origin: 50% -30%; }
+.bs-cr { position: absolute; }
+
+/* Back: tall glass panels. */
+.bs-cr-glass {
+  border-radius: 3cqw; border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(236, 238, 243, 0.25));
+  box-shadow: inset 0 0 2cqw rgba(255, 255, 255, 0.8), 0 1cqw 3cqw -2cqw rgba(23, 23, 26, 0.2);
+}
+
+/* The glowing red trail that spirals up under the steps. */
+.bs-cr-trail { left: 0; top: 0; width: 100cqw; height: 75cqw; overflow: visible; pointer-events: none; }
+.bs-cr-trail .bs-cr-glow { fill: none; stroke: rgba(255, 77, 61, 0.35); stroke-width: 3.4; stroke-linecap: round; filter: blur(1px); }
+.bs-cr-trail .bs-cr-core { fill: none; stroke: #ff4d3d; stroke-width: 0.6; stroke-linecap: round; stroke-dasharray: 3 2; animation: bs-cr-flow 1.2s linear infinite; }
+@keyframes bs-cr-flow { to { stroke-dashoffset: -5; } }
+
+/* The logo floating over its podium. */
+.bs-cr-logo { left: 58cqw; top: 11cqw; width: 0; height: 0; transform-style: preserve-3d; animation: bs-cr-logo-in 1.2s cubic-bezier(0.34, 1.4, 0.64, 1) 0.8s both; }
+@keyframes bs-cr-logo-in { from { transform: translateY(-14cqw) scale(0.01); } to { transform: none; } }
+.bs-cr-logo-size { position: absolute; transform-style: preserve-3d; transform: scale(0.5); }
+.bs-cr-logo-move { position: absolute; transform-style: preserve-3d; animation: bs-swing 8s ease-in-out 2s infinite alternate; }
+
+/* A step: a white front with its label, and a top that runs back. */
+.bs-cr-step {
+  left: var(--x); top: var(--y); width: var(--w); height: 6.4cqw;
+  transform-style: preserve-3d; transform-origin: 50% 100%;
+  animation: bs-cr-step-in 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: var(--d);
+}
+@keyframes bs-cr-step-in { from { transform: translateY(8cqw) scale(0.01); } to { transform: none; } }
+.bs-cr-top {
+  position: absolute; left: 0; right: 0; top: -7cqw; height: 7cqw; border-radius: 1.6cqw 1.6cqw 0 0;
+  transform-origin: 50% 100%; transform: rotateX(90deg);
+  background: linear-gradient(180deg, #eef0f4, #ffffff);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+.bs-cr-front {
+  position: absolute; inset: 0; border-radius: 0 0 1.4cqw 1.4cqw;
+  display: flex; align-items: center; gap: 1.4cqw; padding: 0 2cqw;
+  background: linear-gradient(180deg, #ffffff, #eceef3);
+  box-shadow: 0 0.6cqw 0 rgba(217, 45, 32, 0.25), 0 1.6cqw 3cqw -1cqw rgba(217, 45, 32, 0.45);
+  font: 700 2.4cqw/1.1 "Space Grotesk", sans-serif; color: #17171a;
+}
+.bs-cr-front svg { width: 3.2cqw; height: 3.2cqw; color: #d92d20; stroke-width: 2.4; flex: none; }
+.bs-cr-front small { display: block; margin-top: 0.3cqw; font: 500 1.7cqw/1.1 "IBM Plex Sans", sans-serif; color: #5c5c63; }
+
+/* The student and the arrow. */
+.bs-cr-student { left: 34cqw; top: 25.5cqw; width: 11cqw; height: 22cqw; animation: bs-hbox-in 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) 1.6s both; }
+.bs-cr-student > div { width: 100%; height: 100%; animation: bs-climb 1.4s ease-in-out 2.4s infinite; }
+.bs-cr-student svg { width: 100%; height: 100%; }
+.bs-cr-arrow { left: 0; top: 0; width: 100cqw; height: 75cqw; overflow: visible; pointer-events: none; }
+.bs-cr-arrow path { fill: none; stroke: #d92d20; stroke-width: 0.8; stroke-linecap: round; stroke-dasharray: 60; animation: bs-j-draw-60 1.6s ease-out 2s both; }
+.bs-cr-arrow polygon { fill: #d92d20; animation: bs-j-head 0.4s ease-out 3.4s both; }
+@keyframes bs-j-draw-60 { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+
+/* Cards to both sides: a coloured icon and two lines. */
+.bs-cr-card-float { position: absolute; animation: bs-bob 5s ease-in-out infinite; animation-delay: var(--f); }
+.bs-cr-card {
+  display: flex; align-items: center; gap: 1.4cqw;
+  padding: 1.4cqw 2cqw 1.4cqw 1.6cqw; border-radius: 1.8cqw;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid #ffffff;
+  box-shadow: 0 1.8cqw 3.4cqw -1.4cqw rgba(23, 23, 26, 0.3);
+  font: 500 2.2cqw/1.25 "IBM Plex Sans", sans-serif; color: #17171a;
+  animation: bs-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d);
+}
+.bs-cr-card strong { font-weight: 600; }
+.bs-cr-card svg { width: 3.6cqw; height: 3.6cqw; color: var(--c); stroke-width: 2.2; flex: none; }
+
+/* Foreground: the desk and what is on it. */
+.bs-cr-desk {
+  left: 38cqw; top: 66cqw; width: 64cqw; height: 9cqw; border-radius: 2cqw 0 0 0;
+  background: linear-gradient(180deg, #ffffff, #e6e8ee);
+  box-shadow: 0 -1cqw 3cqw -1.6cqw rgba(23, 23, 26, 0.3);
+}
+.bs-cr-books { left: 57cqw; top: 53cqw; width: 18cqw; display: flex; flex-direction: column; gap: 0.3cqw; }
+.bs-cr-books i {
+  display: flex; align-items: center; height: 3.2cqw; padding-left: 2cqw; border-radius: 0.5cqw;
+  background: linear-gradient(180deg, #2f2f36, #17171a); color: #e6e8ee;
+  font: 700 1.5cqw/1 "Space Grotesk", sans-serif; letter-spacing: 0.08em; font-style: normal;
+  box-shadow: 0 0.3cqw 0 #000;
+}
+.bs-cr-books i:nth-child(2) { margin-left: 1cqw; }
+.bs-cr-books i:nth-child(3) { margin-left: -0.6cqw; }
+.bs-cr-books i:nth-child(4) { margin-left: 0.5cqw; }
+.bs-cr-pens { left: 76cqw; top: 55cqw; width: 5cqw; height: 11cqw; }
+.bs-cr-pens::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6cqw; border-radius: 0.6cqw;
+  background: linear-gradient(90deg, #26262b, #3a3a42 50%, #17171a);
+}
+.bs-cr-pens::after {
+  content: ""; position: absolute; left: 0.8cqw; right: 0.8cqw; top: 0; height: 6cqw;
+  background:
+    linear-gradient(#17171a, #17171a) 0 0.6cqw / 0.5cqw 100% no-repeat,
+    linear-gradient(#d92d20, #d92d20) 50% 0 / 0.5cqw 100% no-repeat,
+    linear-gradient(#f4b740, #f4b740) 100% 1cqw / 0.5cqw 100% no-repeat;
+}
+.bs-cr-laptop {
+  left: 82cqw; top: 52cqw; width: 18cqw; height: 14cqw; border-radius: 1.4cqw 1.4cqw 0 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #f7f8fa, #d9dce3);
+  border: 0.4cqw solid #c9ccd4; border-bottom: 0;
+  transform: perspective(40cqw) rotateY(-24deg);
+  box-shadow: -1cqw 1cqw 3cqw -1.4cqw rgba(23, 23, 26, 0.35);
+}
+.bs-cr-laptop img { width: 55%; height: auto; }
+.bs-cr-plant svg { width: 100%; height: 100%; }
+.bs-cr-plant { animation: bs-cr-sway 6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes bs-cr-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }

@@ -1,0 +1,108 @@
+/* ------------------------------------------------------------------ */
+/*  Internships -- intern journey (BrandScene.jsx, variant "journey")  */
+/* ------------------------------------------------------------------ */
+/* Five white steps -- Learn, Practice, Build, Work on live projects,
+   Grow -- climb on a glowing red base to a round podium with the logo on
+   it. A student climbs them under a red arrow, and cards for what the
+   internship gives float round the stairs. Sized in cqw of the scene's
+   width (4:3). The boxes and standing pieces reuse .bs-hbox / .bs-up from
+   brand-hub.css.
+
+   The floor (.bs-jiso) is a flat square tipped back and turned 45deg;
+   positions inside it are in the floor's own coordinates, z up. Nothing
+   that holds 3D children fades. */
+.bs--journey { aspect-ratio: 4 / 3; perspective: 2400px; perspective-origin: 50% 25%; }
+
+.bs-jiso {
+  position: absolute; left: 22cqw; top: 8cqw; width: 56cqw; height: 56cqw;
+  transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-45deg);
+  animation: bs-jiso-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes bs-jiso-in {
+  from { transform: rotateX(56deg) rotateZ(-110deg) scale(0.01); }
+  to   { transform: rotateX(56deg) rotateZ(-45deg); }
+}
+.bs-jiso-float { position: absolute; inset: 0; transform-style: preserve-3d; animation: bs-hub-float 6s ease-in-out 1.6s infinite; }
+
+.bs-j-glow {
+  position: absolute; left: 8cqw; top: 26cqw; width: 84cqw; height: 44cqw; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(217, 45, 32, 0.16), transparent);
+}
+
+/* The steps: white faces with a word and an icon on the front. */
+.bs-hbox--step { --roof: linear-gradient(135deg, #ffffff, #f1f2f6); --front: linear-gradient(180deg, #ffffff, #eef0f4); --side: linear-gradient(90deg, #d3d6de, #f1f2f6); }
+.bs-hbox--step .bs-hbox-s { display: flex; align-items: center; justify-content: center; gap: 0.8cqw; box-shadow: inset 0 -0.5cqw 0 rgba(217, 45, 32, 0.25); }
+.bs-step-word {
+  display: flex; align-items: center; gap: 0.7cqw; color: #17171a;
+  font: 800 1.7cqw/1 "Space Grotesk", sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.bs-step-word svg { width: 2cqw; height: 2cqw; color: #d92d20; stroke-width: 2.4; flex: none; }
+.bs-step-word small { display: block; margin-top: 0.3cqw; font-size: 1cqw; letter-spacing: 0.02em; color: #5c5c63; }
+.bs-hbox--base {
+  --roof: linear-gradient(135deg, #ff7a6a, #d92d20); --front: linear-gradient(180deg, #e5372a, #9b1d13); --side: linear-gradient(90deg, #7f160e, #b3241a);
+}
+.bs-hbox--base .bs-hbox-roof { box-shadow: 0 0 3cqw rgba(255, 77, 61, 0.8); }
+
+/* Something standing on a box's roof, bottom edge centred at (--cx, --cy). */
+.bs-onroof {
+  position: absolute; left: calc(var(--cx) - var(--uw) / 2); top: calc(var(--cy) - var(--uh));
+  width: var(--uw); height: var(--uh);
+  transform-origin: 50% 100%; transform: translateZ(var(--h)) rotateZ(45deg) rotateX(-90deg);
+  animation: bs-onroof 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: var(--d, 1.6s);
+}
+@keyframes bs-onroof { from { transform: translateZ(var(--h)) rotateZ(45deg) rotateX(0deg); } to { transform: translateZ(var(--h)) rotateZ(45deg) rotateX(-90deg); } }
+.bs-onroof img, .bs-onroof svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* The student climbing: a small bob in step with the stairs. */
+.bs-student-bob { width: 100%; height: 100%; animation: bs-climb 1.4s ease-in-out 2.4s infinite; }
+@keyframes bs-climb { 50% { transform: translateY(-0.8cqw); } }
+
+/* Round podium: circles stacked through depth read as a cylinder. */
+.bs-cyl { position: absolute; left: var(--x); top: var(--y); width: var(--r); height: var(--r); transform-style: preserve-3d; animation: bs-hbox-in 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both; animation-delay: 1.3s; }
+.bs-cyl i { position: absolute; inset: 0; border-radius: 50%; transform: translateZ(calc(var(--k) * 1cqw)); background: #d2d5dd; }
+.bs-cyl i:nth-child(odd) { background: #c5c8d1; }
+.bs-cyl .bs-cyl-top {
+  position: absolute; inset: 0; border-radius: 50%; transform: translateZ(var(--top));
+  background: radial-gradient(circle, #ffffff 0 48%, #ffe1dd 49% 52%, #ffffff 53% 66%, #ff4d3d 67% 71%, #ffffff 72%);
+  box-shadow: 0 0 3cqw rgba(255, 77, 61, 0.7);
+  animation: bs-cyl-glow 2.6s ease-in-out infinite;
+}
+@keyframes bs-cyl-glow { 50% { box-shadow: 0 0 5cqw rgba(255, 77, 61, 0.95); } }
+.bs-hbox--ghost > i { display: none; }
+
+/* The arrow up the stairs. */
+.bs-j-arrow { position: absolute; left: 0; top: 0; width: 100cqw; height: 75cqw; overflow: visible; pointer-events: none; }
+.bs-j-arrow path { fill: none; stroke: #d92d20; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 120; animation: bs-j-draw 2s ease-out 2s both; filter: drop-shadow(0 0 0.6px rgba(217, 45, 32, 0.8)); }
+.bs-j-arrow polygon { fill: #d92d20; animation: bs-j-head 0.4s ease-out 3.8s both; }
+@keyframes bs-j-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes bs-j-head { from { opacity: 0; } to { opacity: 1; } }
+
+/* Benefit cards. */
+.bs-j-card-float { position: absolute; animation: bs-bob 5s ease-in-out infinite; animation-delay: var(--f); }
+.bs-j-card {
+  display: flex; align-items: center; gap: 1.4cqw;
+  padding: 1.3cqw 2cqw 1.3cqw 1.3cqw; border-radius: 1.8cqw;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 248, 250, 0.94));
+  border: 1px solid #ffffff;
+  box-shadow: 0 1.8cqw 3.4cqw -1.4cqw rgba(23, 23, 26, 0.35), 0 0 0 0.2cqw rgba(217, 45, 32, 0.08);
+  font: 600 2cqw/1.25 "IBM Plex Sans", sans-serif; color: #17171a;
+  animation: bs-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d);
+}
+.bs-j-card b {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 4.8cqw; height: 4.8cqw; border-radius: 1.2cqw; color: #ffffff;
+  background: linear-gradient(135deg, #ff6b5a, #d92d20);
+  box-shadow: 0 0.6cqw 1.2cqw -0.4cqw rgba(217, 45, 32, 0.6);
+}
+.bs-j-card svg { width: 2.8cqw; height: 2.8cqw; stroke-width: 2.2; }
+
+/* Small glass cubes with an icon. */
+.bs-j-cube {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 6cqw; height: 6cqw; border-radius: 1.2cqw; color: #9a9aa3;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 238, 243, 0.85));
+  border: 1px solid #ffffff;
+  box-shadow: 0 1.2cqw 2.4cqw -1cqw rgba(23, 23, 26, 0.3), inset 0 -0.4cqw 0 rgba(23, 23, 26, 0.06);
+  animation: bs-bob 6s ease-in-out infinite; animation-delay: var(--f);
+}
+.bs-j-cube svg { width: 3cqw; height: 3cqw; stroke-width: 2; }

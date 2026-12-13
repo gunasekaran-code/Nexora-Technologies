@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Theme tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Every colour below used to be typed into each rule, and into Tailwind
+   arbitrary values like bg-[#1A1A1D] over in the JSX, so retheming meant
+   hunting the same hex through both files. Change a value here instead and
+   everything that uses it follows. Services.jsx reads these too, as
+   bg-(--ch-panel) -- see ProductShowcase there.
+
+   The palette is white and red, and nothing else. Every non-red value is a
+   pure neutral, so red is the only hue on the page and reads as the accent
+   wherever it lands. The neutrals below step through the same lightness
+   values the old navy family did, which is why the existing light-on-dark
+   pairings all still hold. */
+:root {
+	/* Core palette */
+	--ch-panel: #1a1a1d;       /* dark section background */
+	--ch-panel-card: #26262b;  /* product card background */
+	--ch-red: #d92d20;         /* brand accent */
+	/* The accent again, lightened for dark panels. Red is a dark colour, so
+	   the brand red on a charcoal panel only reaches 3.1:1 -- this tint gets
+	   the same accent to 6.2:1 there. Light surfaces keep --ch-red. */
+	--ch-red-light: #ff6b5a;
+	/* And deepened, for the light grey the footer sits on. The brand red only
+	   clears 4.5:1 above roughly #f8f8f8 -- too close to the page colour to
+	   read as its own surface -- so a grey ground needs this instead. */
+	--ch-red-deep: #c4281c;
+	--ch-ink: #17171a;         /* darkest text, device chrome */
+	--ch-ink-muted: #5c5c63;   /* body text on light backgrounds */
+	--ch-mist: #fafafa;        /* near-white, the page background */
+	--ch-fog: #d6d6da;         /* muted light text on dark panels */
+	--ch-slate: #7a7a82;       /* small grey labels */
+
+	/* The showcase section runs light, matching the rest of the Services
+	   page. These four move together: put --ch-showcase-bg back to
+	   var(--ch-panel) and set the text tokens to --ch-mist / --ch-fog to
+	   return the section to dark. */
+	--ch-showcase-bg: var(--ch-mist);
+	--ch-showcase-heading: var(--ch-ink);
+	--ch-showcase-body: var(--ch-ink-muted);
+	--ch-showcase-grid: color-mix(in srgb, var(--ch-ink) 7%, transparent);
+
+	/* Per-product backdrops, behind each product screenshot. There used to be
+	   seven, one per hue; on a two-colour palette the hue names were lying
+	   about what they rendered, so this is now just the neutral and a red
+	   one, alternated across the cards in Services.jsx. */
+	--ch-visual-default: linear-gradient(135deg, #3a3a42, #121214 70%);
+	--ch-visual-red: linear-gradient(135deg, #6b352f, #121214 68%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page scrollbar                                                     */
+/* ------------------------------------------------------------------ */
+
+/* The browser default grey bar was the one unbranded thing on the page. A
+   slim track in the page colour with a red thumb that deepens under the
+   pointer. Chrome, Edge and Safari take the ::-webkit rules; Firefox only
+   understands scrollbar-color, so it gets that instead -- set for everyone,
+   Chrome would use it and ignore the rounded thumb below. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--ch-mist); border-left: 1px solid color-mix(in srgb, var(--ch-ink) 8%, transparent); }
+::-webkit-scrollbar-thumb {
+	border: 3px solid var(--ch-mist);
+	border-radius: 999px;
+	background: linear-gradient(to bottom, var(--ch-red-light), var(--ch-red) 45%, var(--ch-red-deep));
+	background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ch-red-deep); background-clip: padding-box; border-width: 2px; }
+::-webkit-scrollbar-thumb:active { background: var(--ch-ink); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: var(--ch-mist); }
+
+@supports not selector(::-webkit-scrollbar) {
+	html { scrollbar-width: thin; scrollbar-color: var(--ch-red) var(--ch-mist); }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Product showcase                                                   */
+/* ------------------------------------------------------------------ */
+
+/* A small CSS-rendered product world keeps the page cinematic without
+   loading heavy stock imagery. A product that has a real screenshot shows
+   that instead -- see ProductVisual in Services.jsx. */
+/* The section owns its own background, rather than carrying a bg-[...] class
+   in the JSX, so the whole light/dark switch lives in the tokens above. The
+   glows are weaker than they were on the dark panel: the same strengths that
+   read as a soft wash on charcoal turn into visible grey and red stains on
+   a light one. */
+.product-showcase {
+	position: relative;
+	isolation: isolate;
+	background-color: var(--ch-showcase-bg);
+	background-image: radial-gradient(circle at 80% 12%, color-mix(in srgb, var(--ch-ink) 10%, transparent), transparent 30%), radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--ch-red) 9%, transparent), transparent 28%);
+}
+
+.product-showcase::before {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: linear-gradient(var(--ch-showcase-grid) 1px, transparent 1px), linear-gradient(90deg, var(--ch-showcase-grid) 1px, transparent 1px);
+	background-size: 42px 42px;
+	content: "";
+	mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.product-card {
+	transform-style: preserve-3d;
+	transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+
+.product-card:hover {
+	background-color: var(--ch-red);
+	border-color: var(--ch-red);
+	box-shadow: 0 24px 70px rgba(8, 8, 10, 0.28);
+}
+
+.product-visual {
+	position: relative;
+	height: 230px;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: var(--ch-visual-default);
+	perspective: 900px;
+}
+
+/* The screenshot branch sizes itself from the picture's own ratio instead of
+   the fixed height above. Every product shot is 1877x838, and 230px is what
+   that ratio works out to at the desktop card width -- which is why this only
+   ever looked right there. On a narrower card the box kept its 230px while
+   the image scaled down, and object-fit ate up to 40% off the sides, taking
+   the product's name and branding with it. The mockup fallback keeps the
+   fixed height: it is positioned against it. */
+.product-visual-shot {
+	height: auto;
+	aspect-ratio: 1877 / 838;
+}
+
+.product-visual-red { background: var(--ch-visual-red); }
+
+/* The screenshot layer, used only when a product has `image:` set. It sits
+   over the accent backdrop, so a transparent PNG is still framed by it.
+
+   contain, not cover: these are marketing screens with the product's name
+   written on them, so a shot that does not match the frame's ratio should
+   letterbox onto the backdrop rather than lose its edges. At the ratio above
+   the two are identical anyway -- this only decides what happens the day
+   someone drops in a differently shaped picture. */
+.product-visual-photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.product-orbit {
+	position: absolute;
+	border: 1px solid color-mix(in srgb, var(--ch-mist) 16%, transparent);
+	border-radius: 50%;
+	transform: rotate(-24deg);
+}
+
+.product-orbit-one { width: 360px; height: 150px; right: -80px; top: 40px; }
+.product-orbit-two { width: 320px; height: 110px; left: -120px; bottom: 16px; transform: rotate(22deg); }
+
+.product-device {
+	position: absolute;
+	box-shadow: 0 24px 30px rgba(6, 6, 8, 0.3);
+}
+
+.product-device-main {
+	width: min(72%, 310px);
+	left: 12%;
+	top: 22px;
+	border: 1px solid color-mix(in srgb, var(--ch-mist) 20%, transparent);
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--ch-mist) 94%, transparent);
+	transform: rotateY(12deg) rotateX(4deg) rotateZ(-3deg);
+	animation: product-float 6s ease-in-out infinite;
+}
+
+.product-device-topbar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid color-mix(in srgb, var(--ch-ink) 10%, transparent); }
+.product-device-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ch-red); }
+.product-device-dot:nth-child(2) { background: #8a8a93; }
+.product-device-dot:nth-child(3) { background: #c2c2c9; }
+.product-device-title { margin-left: auto; color: var(--ch-slate); font: 600 7px/1 "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.product-device-content { padding: 13px 15px 15px; color: var(--ch-ink); }
+.product-device-heading { display: flex; align-items: center; gap: 8px; }
+.product-device-heading strong, .product-device-heading small { display: block; }
+.product-device-heading strong { font: 700 11px/1.1 "Space Grotesk", sans-serif; }
+.product-device-heading small { margin-top: 3px; color: var(--ch-slate); font: 500 7px/1 "IBM Plex Sans", sans-serif; }
+.product-icon-box { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 7px; background: var(--ch-red); color: var(--ch-mist); }
+.product-metric { margin-top: 16px; }
+.product-metric small, .product-metric strong { display: block; }
+.product-metric small { color: var(--ch-slate); font: 600 7px/1 "IBM Plex Sans", sans-serif; text-transform: uppercase; }
+.product-metric strong { margin-top: 4px; font: 700 23px/1 "Space Grotesk", sans-serif; }
+.product-metric-up { margin-left: 7px; color: var(--ch-ink-muted); font: 700 8px/1 "IBM Plex Sans", sans-serif; }
+.product-chart { display: flex; align-items: end; gap: 5px; height: 65px; margin-top: 13px; padding-bottom: 7px; border-bottom: 1px solid color-mix(in srgb, var(--ch-ink) 12%, transparent); }
+.product-chart span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(to top, #3a3a42, var(--ch-red)); animation: product-bars 3s ease-in-out infinite alternate; }
+.product-chart span:nth-child(2n) { animation-delay: 500ms; }
+.product-device-row { display: flex; gap: 6px; margin-top: 11px; }
+.product-device-row span { width: 30%; height: 5px; border-radius: 4px; background: #e6e6ea; }
+.product-device-row span:first-child { width: 45%; background: #c2c2c9; }
+.product-device-float { right: 8%; bottom: 28px; width: 128px; padding: 12px; border: 1px solid color-mix(in srgb, var(--ch-mist) 22%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--ch-panel-card) 90%, transparent); color: var(--ch-mist); transform: translateZ(45px) rotateY(-10deg) rotateZ(4deg); animation: product-float-small 5s ease-in-out 700ms infinite; }
+.product-device-float strong, .product-device-float span { display: block; }
+.product-device-float strong { font: 700 10px/1.2 "Space Grotesk", sans-serif; }
+.product-device-float span { margin-top: 6px; color: var(--ch-fog); font: 500 7px/1 "IBM Plex Sans", sans-serif; }
+.product-float-line { width: 34px; height: 3px; margin-bottom: 9px; border-radius: 3px; background: var(--ch-red); }
+
+@keyframes product-float { 0%, 100% { transform: rotateY(12deg) rotateX(4deg) rotateZ(-3deg) translateY(0); } 50% { transform: rotateY(12deg) rotateX(4deg) rotateZ(-3deg) translateY(-7px); } }
+@keyframes product-float-small { 0%, 100% { transform: translateZ(45px) rotateY(-10deg) rotateZ(4deg) translateY(0); } 50% { transform: translateZ(45px) rotateY(-10deg) rotateZ(4deg) translateY(-9px); } }
+@keyframes product-bars { from { opacity: 0.7; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.product-device-main, .product-device-float, .product-chart span { animation: none; }
+	.product-card { transition: none; }
+}
