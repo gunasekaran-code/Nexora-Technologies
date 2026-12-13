@@ -290,7 +290,7 @@ export default function Work() {
           </div>
 
           {/* Project-types artwork sits beside the copy on desktop. */}
-          <div className="ch-hero-art-stage lg:col-span-5">
+          <div data-ch-text className="ch-hero-art-stage lg:col-span-5">
             <img
               src={workArt}
               alt="Illustration of the kinds of projects Nexora builds"

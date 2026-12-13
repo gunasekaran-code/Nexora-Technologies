@@ -211,6 +211,7 @@ const SCENE_TEXT = [
   ":is(h1, h2) ~ *",
   '.flex:has(> a[class*="rounded-full"])',
   "*:has(+ :is(h1, h2))",
+  "[data-ch-text]",
 ];
 const NO_TILT = "input, textarea, select, iframe";
 

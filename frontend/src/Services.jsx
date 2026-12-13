@@ -626,7 +626,7 @@ export default function Services() {
           </div>
 
           {/* Services artwork sits beside the copy on desktop. */}
-          <div className="ch-hero-art-stage lg:col-span-5">
+          <div data-ch-text className="ch-hero-art-stage lg:col-span-5">
             <img
               src={servicesArt}
               alt="Nexora Technologies team presenting its digital services"

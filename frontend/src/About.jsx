@@ -166,7 +166,7 @@ export default function About() {
           </div>
 
           {/* Studio and service artwork sits beside the copy on desktop. */}
-          <div className="lg:col-span-5">
+          <div data-ch-text className="lg:col-span-5">
             <img
               src={aboutArt}
               alt="Nexora Technologies team discussing its digital services"

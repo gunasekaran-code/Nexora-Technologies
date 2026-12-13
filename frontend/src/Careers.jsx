@@ -559,7 +559,7 @@ export default function Careers() {
           </div>
 
           {/* Careers artwork sits beside the copy on desktop. */}
-          <div className="ch-hero-art-stage lg:col-span-5">
+          <div data-ch-text className="ch-hero-art-stage lg:col-span-5">
             <img
               src={careersArt}
               alt="Nexora Careers: join the team, grow, and succeed"

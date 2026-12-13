@@ -449,7 +449,7 @@ export default function Clients() {
           </div>
 
           {/* Client artwork sits beside the copy on desktop. */}
-          <div className="lg:col-span-5">
+          <div data-ch-text className="lg:col-span-5">
             <img
               src={clientsArt}
               alt="Nexora Technologies celebrating successful client projects"

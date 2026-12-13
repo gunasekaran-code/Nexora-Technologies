@@ -673,7 +673,7 @@ export default function Internships() {
           </div>
 
           {/* Internship artwork sits beside the copy on desktop. */}
-          <div className="ch-hero-art-stage lg:col-span-5">
+          <div data-ch-text className="ch-hero-art-stage lg:col-span-5">
             <img
               src={internshipArt}
               alt="Nexora internship with hands-on mentoring and project work"
