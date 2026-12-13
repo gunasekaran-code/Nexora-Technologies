@@ -10,7 +10,7 @@ import Internships from "./Internships.jsx";
 import Services from "./Services.jsx";
 // import Team from "./Team.jsx";
 import Work from "./Work.jsx";
-
+import ProductDetail from "./ProductDetail.jsx";
 import "./index.css";
 import { blockDevTools } from "./protect.js";
 
@@ -80,6 +80,7 @@ createRoot(document.getElementById("root")).render(
         <Route path="/work" element={<Work />} />
         <Route path="/services" element={<Services />} />
         {/* <Route path="/team" element={<Team />} /> */}
+        <Route path="/work/:slug" element={<ProductDetail />} />
         <Route path="/internships" element={<Internships />} />
         <Route path="/careers" element={<Careers />} />
         {/* Anything else lands back on the home page rather than a blank screen. */}

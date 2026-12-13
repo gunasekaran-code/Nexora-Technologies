@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import workArt from "../images/CAREERS.webp";
-
+import ProductCards from "./ProductCards.jsx";
 import { SiteShell, Eyebrow, FOCUS } from "./NexoraTechnologiesLanding.jsx";
 import { usePageMeta } from "./seo.jsx";
 import { CountUp } from "./motion.jsx";
@@ -341,7 +341,7 @@ export default function Work() {
           })}
         </div>
       </section>
-
+      <ProductCards />
       <SelectedWork />
 
       <section className="bg-[#D92D20] px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
@@ -426,7 +426,7 @@ export default function Work() {
               Services and pricing
             </Link>
           </div>
-        </div>
+        </div> 
       </section>
     </SiteShell>
   );
