@@ -13,7 +13,7 @@ export default function ProductCards() {
         <Eyebrow>Our HRMS products</Eyebrow>
         <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <h2 className="max-w-2xl font-['Space_Grotesk'] text-3xl font-bold tracking-tight text-[#17171A] sm:text-4xl">
-            Tickin Book &amp; Tickin Pro — built for{" "}
+            Tickin Pro &amp; Tickin Book — built for{" "}
             <span className="text-[#D92D20]">real attendance &amp; payroll</span>
           </h2>
           <p className="max-w-md font-['IBM_Plex_Sans'] text-sm leading-relaxed text-[#5C5C63]">

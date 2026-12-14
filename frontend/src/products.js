@@ -5,16 +5,16 @@ const px = (id) =>
 
 export const PRODUCTS = [
   {
-    slug: "tickin-book",
-    name: "Tickin Book",
+    slug: "tickin-pro",
+    name: "Tickin Pro",
     type: "Web HRMS & Manual Check-In",
     icon: BookOpenCheck,
     summary:
       "Browser-based manual login check-in with GPS and live selfie, paired with full web HRMS management for employees, leave, permissions, payroll and payslips.",
     intro:
-      "Tickin Book is a complete web HRMS application built for teams that check in from a browser. Employees plan their day and mark manual check-in with GPS and a live selfie inside the office geofence, while HR manages every employee, leave request, permission and monthly payslip from one web console.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH1N8jE5oj6vELgH4_pbb39zXnuwPzQrxBZt2Gz0MVap-GQUpY_fhGZ_E&s=10",
-    imageAlt: "Employee checking in and managing daily work in Tickin Book web HRMS",
+      "Tickin Pro is a complete web HRMS application built for teams that check in from a browser. Employees plan their day and mark manual check-in with GPS and a live selfie inside the office geofence, while HR manages every employee, leave request, permission and monthly payslip from one web console.",
+    image: "https://pub-ab455bd80df346ae9617f394b1a48f12.r2.dev/companies/platform/blogs/1795028912060_1ec1ed7848cd.jpg",
+    imageAlt: "Employee checking in and managing daily work in Tickin Pro web HRMS",
     points: [
       "Manual browser check-in",
       "GPS + live selfie verification",
@@ -70,7 +70,7 @@ export const PRODUCTS = [
       [
         px(3183126),
         "Attendance and leave straight to payslip & payroll",
-        "Stop copying attendance sheets into salary spreadsheets at month-end. Tickin Book turns verified logs into ready-to-issue payroll.",
+        "Stop copying attendance sheets into salary spreadsheets at month-end. Tickin Pro turns verified logs into ready-to-issue payroll.",
         [
           "Calculates payable days from check-ins, half-days, holidays and approved leave",
           "Factors in late marks and permission rules automatically",
@@ -159,11 +159,11 @@ export const PRODUCTS = [
       ],
       [
         "What happens if an employee checks in late?",
-        "Tickin Book flags the late arrival and asks the employee to select or enter a reason, which is immediately visible to HR and admins.",
+        "Tickin Pro flags the late arrival and asks the employee to select or enter a reason, which is immediately visible to HR and admins.",
       ],
       [
         "Do employees need a dedicated biometric device?",
-        "No. Tickin Book runs in any modern desktop or mobile browser with camera and location permission.",
+        "No. Tickin Pro runs in any modern desktop or mobile browser with camera and location permission.",
       ],
       [
         "How does payroll work with leave and permissions?",
@@ -172,20 +172,20 @@ export const PRODUCTS = [
     ],
   },
   {
-    slug: "tickin-pro",
-    name: "Tickin Pro",
+    slug: "tickin-book",
+    name: "Tickin Book",
     type: "Face Recognition App & Admin Dashboard",
     icon: ScanFace,
     summary:
-      "Automated face recognition on workplace devices powered by Google ML Kit auto face detection, paired with the Tickin Pro Admin Dashboard for live attendance, leave, permissions, payroll and payslips.",
+      "Automated face recognition on workplace devices powered by Google ML Kit auto face detection, paired with the Tickin Book Admin Dashboard for live attendance, leave, permissions, payroll and payslips.",
     intro:
-      "Tickin Pro combines an automated face recognition terminal app with a central web HRMS admin dashboard. Place an approved Android phone or tablet at your workplace — Google ML Kit automatically detects and matches each employee's face in seconds, while the Tickin Pro Admin Dashboard manages live attendance, shifts, leave, permissions, payroll and payslips.",
+      "Tickin Book combines an automated face recognition terminal app with a central web HRMS admin dashboard. Place an approved Android phone or tablet at your workplace — Google ML Kit automatically detects and matches each employee's face in seconds, while the Tickin Book Admin Dashboard manages live attendance, shifts, leave, permissions, payroll and payslips.",
     image: "https://www.vesuretech.com/uploads/userfiles/files/1783678083_face-recoginized.jpg",
-    imageAlt: "Tickin Pro face recognition attendance device and admin dashboard",
+    imageAlt: "Tickin Book face recognition attendance device and admin dashboard",
     points: [
       "Google ML Kit face detection",
       "Automated device kiosk app",
-      "Tickin Pro Admin Dashboard",
+      "Tickin Book Admin Dashboard",
       "Leave, permissions & payroll",
     ],
     specs: [
@@ -197,7 +197,7 @@ export const PRODUCTS = [
     cardPoints: [
       "Auto face detection & recognition on workplace devices via Google ML Kit",
       "Stop buddy punching — no ID cards, PINs or fingerprint hardware needed",
-      "Tickin Pro Admin Dashboard for live status, shifts & device approvals",
+      "Tickin Book Admin Dashboard for live status, shifts & device approvals",
       "Full HRMS control: attendance, leave, permissions, payroll & payslips",
     ],
     highlights: [
@@ -214,7 +214,7 @@ export const PRODUCTS = [
       ],
       [
         px(3183126),
-        "Tickin Pro Admin Dashboard — live office visibility",
+        "Tickin Book Admin Dashboard — live office visibility",
         "Monitor your entire workforce in real time from the web admin dashboard. Know who is on the floor, who arrived late and which department needs attention.",
         [
           "Live counters for Present, Late, Half Day, On Leave and Absent employees",
@@ -226,7 +226,7 @@ export const PRODUCTS = [
       [
         px(3183131),
         "Leave, permissions & HR action queue in one place",
-        "Every pending HR action sits in one unified queue on the Tickin Pro web dashboard, so leave approvals and attendance fixes never slip through.",
+        "Every pending HR action sits in one unified queue on the Tickin Book web dashboard, so leave approvals and attendance fixes never slip through.",
         [
           "Approve or reject employee leave requests and hourly permissions",
           "Review and resolve attendance correction requests with full audit trails",
@@ -248,7 +248,7 @@ export const PRODUCTS = [
     ],
     platforms: [
       {
-        title: "Tickin Pro Face Recognition App",
+        title: "Tickin Book Face Recognition App",
         subtitle: "Workplace device / kiosk terminal",
         items: [
           "Automatic face detection using Google ML Kit",
@@ -258,7 +258,7 @@ export const PRODUCTS = [
         ],
       },
       {
-        title: "Tickin Pro Admin Web Dashboard",
+        title: "Tickin Book Admin Web Dashboard",
         subtitle: "Complete HRMS & device management",
         items: [
           "Live attendance monitor, department stats & 7-day trends",
@@ -322,18 +322,18 @@ export const PRODUCTS = [
     faqs: [
       [
         "Do we need to buy a dedicated biometric hardware machine?",
-        "No. Tickin Pro turns a standard Android phone or tablet into an approved face recognition attendance terminal.",
+        "No. Tickin Book turns a standard Android phone or tablet into an approved face recognition attendance terminal.",
       ],
       [
         "How does the automatic face detection work?",
-        "The Tickin Pro device app uses Google ML Kit machine learning to detect a face in front of the camera automatically and match it against enrolled employee templates.",
+        "The Tickin Book device app uses Google ML Kit machine learning to detect a face in front of the camera automatically and match it against enrolled employee templates.",
       ],
       [
         "What happens if the office internet goes down?",
-        "Punches recorded on an approved terminal are queued offline on the device and automatically sync to the Tickin Pro Admin Dashboard once connectivity returns.",
+        "Punches recorded on an approved terminal are queued offline on the device and automatically sync to the Tickin Book Admin Dashboard once connectivity returns.",
       ],
       [
-        "Can HR manage leave, permissions and payroll in Tickin Pro too?",
+        "Can HR manage leave, permissions and payroll in Tickin Book too?",
         "Yes. The web admin dashboard handles every employee, leave and permission approvals, attendance corrections, role access, and automated payroll and payslip generation.",
       ],
     ],
